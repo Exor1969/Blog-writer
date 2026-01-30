@@ -1,0 +1,253 @@
+/* Editor specific styles */
+
+/* Prose styles for the editor content */
+.ProseMirror {
+  min-height: 500px;
+  outline: none;
+  padding: 1rem;
+}
+
+.ProseMirror p {
+  margin: 1em 0;
+}
+
+.ProseMirror h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+}
+
+.ProseMirror h2 {
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0.83em 0 0.5em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0.75em 0 0.5em;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 2em;
+  margin: 1em 0;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 2em;
+  margin: 1em 0;
+}
+
+.ProseMirror li {
+  margin: 0.5em 0;
+}
+
+.ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ProseMirror a:hover {
+  color: #1d4ed8;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 2px solid #e5e7eb;
+  margin: 2em 0;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1em 0;
+}
+
+/* Better image sizing control */
+.react-component {
+  display: inline-block;
+  margin: 1em 0;
+  max-width: 100%;
+}
+
+.react-component img {
+  max-width: 700px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* YouTube component sizing */
+.youtube-component {
+  display: block;
+  margin: 1.5em 0;
+  max-width: 100%;
+}
+
+.youtube-component > div {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Ensure YouTube videos are visible in editor */
+.ProseMirror .youtube-component iframe {
+  display: block;
+  border: none;
+  border-radius: 0.5rem;
+  background: #000;
+}
+
+/* YouTube videos in editor - use padding-bottom technique for aspect ratio */
+.ProseMirror .youtube-component > div > div {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #1a1a1a;
+}
+
+.ProseMirror .youtube-component > div > div iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Styles for YouTube videos in rendered posts (not in editor) */
+div[data-youtube-video] {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 1.5em auto;
+  aspect-ratio: 16/9;
+}
+
+div[data-youtube-video] iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  border: none;
+}
+
+/* Placeholder styling */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Selection styling */
+.ProseMirror ::selection {
+  background-color: #b4d5fe;
+}
+
+/* Focus styling */
+.ProseMirror:focus {
+  outline: none;
+}
+
+/* Node selection (for images) */
+.ProseMirror .ProseMirror-selectednode {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Code blocks (if you add code extension later) */
+.ProseMirror pre {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  padding: 1em;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.ProseMirror code {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+/* Blockquote styling (if you add blockquote extension) */
+.ProseMirror blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1em;
+  margin-left: 0;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Table styling (if you add table extension) */
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em;
+}
+
+.ProseMirror th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+/* Smooth scrolling */
+.ProseMirror {
+  scroll-behavior: smooth;
+}
+
+/* Modal fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  .ProseMirror {
+    color: #e5e7eb;
+  }
+  
+  .ProseMirror a {
+    color: #60a5fa;
+  }
+  
+  .ProseMirror code {
+    background-color: #374151;
+    color: #e5e7eb;
+  }
+}
